@@ -57,10 +57,10 @@ public class MysqlVisitor extends SqlVisitor {
         } else {
             boolean single = request.getSelectFields().size() == 1;
             visitCollection(request.getSelectFields(), field -> {
-                if (field instanceof String) {
-                    visitField((String) field);
-                } else if (field instanceof SqlFunction) {
-                    visitFunction((SqlFunction) field, single);
+                if (field instanceof String string) {
+                    visitField(string);
+                } else if (field instanceof SqlFunction function) {
+                    visitFunction(function, single);
                 }
             }, SQLConstant.COMMA);
 
@@ -95,10 +95,10 @@ public class MysqlVisitor extends SqlVisitor {
         }
         sb.append(SQLConstant.GROUP_BY);
         visitCollection(groupByField, field -> {
-            if (field instanceof String) {
-                visitField((String) field);
-            } else if (field instanceof SqlFunction) {
-                visitFunction((SqlFunction) field, true);
+            if (field instanceof String string) {
+                visitField(string);
+            } else if (field instanceof SqlFunction function) {
+                visitFunction(function, true);
             }
         }, SQLConstant.COMMA);
     }
@@ -271,10 +271,10 @@ public class MysqlVisitor extends SqlVisitor {
     }
 
     protected void visitValue(String field, Object value) {
-        if (value instanceof SqlFunction) {
-            visitFunction((SqlFunction) value, true);
-        } else if (value instanceof Column) {
-            visitField(((Column) value).getName());
+        if (value instanceof SqlFunction function) {
+            visitFunction(function, true);
+        } else if (value instanceof Column column) {
+            visitField(column.getName());
         } else {
             sb.append(valueParser.parseValue(field, value));
         }
