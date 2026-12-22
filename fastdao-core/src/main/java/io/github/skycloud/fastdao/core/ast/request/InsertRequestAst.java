@@ -73,10 +73,10 @@ public class InsertRequestAst implements InsertRequest, SqlAst {
     @Override
     public InsertRequest addOnDuplicateUpdateField(Collection fields) {
         for (Object field : fields) {
-            if (field instanceof Column) {
-                addOnDuplicateUpdateField(((Column) field).getName(), null);
-            } else if (field instanceof String) {
-                addOnDuplicateUpdateField((String) field, null);
+            if (field instanceof Column column) {
+                addOnDuplicateUpdateField(column.getName(), null);
+            } else if (field instanceof String string) {
+                addOnDuplicateUpdateField(string, null);
             } else {
                 throw new IllegalRequestException("only Column, String is allowed as onDuplicateUpdateField type");
             }

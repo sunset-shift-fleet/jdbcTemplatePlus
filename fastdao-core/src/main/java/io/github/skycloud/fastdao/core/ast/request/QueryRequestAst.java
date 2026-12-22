@@ -72,8 +72,8 @@ class QueryRequestAst implements QueryRequest, SqlAst, Sortable<QueryRequest> {
     @Override
     public QueryRequest addSelectFields(Collection fields) {
         for (Object field : fields) {
-            if (field instanceof Column) {
-                addSelectField(((Column) field).getName());
+            if (field instanceof Column column) {
+                addSelectField(column.getName());
             } else if (field instanceof String) {
                 addSelectField(field);
             } else if (field instanceof SqlFunction) {

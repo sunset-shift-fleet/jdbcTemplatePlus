@@ -37,4 +37,7 @@
         <module>jdbc-template-plus</module>
         <module>fastdao-demo</module>
     </modules>
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+    </properties>
 </project>

@@ -103,8 +103,7 @@ public class Tuple<K, V> implements Serializable {
         if (this == o) {
             return true;
         }
-        if (o instanceof Tuple) {
-            Tuple tuple = (Tuple) o;
+        if (o instanceof Tuple tuple) {
             if (key != null ? !key.equals(tuple.key) : tuple.key != null) {
                 return false;
             }

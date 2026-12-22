@@ -48,8 +48,8 @@ class EqualConditionAst implements EqualCondition, SqlAst {
 
     @Override
     public boolean isLegal() {
-        if (value instanceof Collection) {
-            if (CollectionUtils.isEmpty((Collection) value)) {
+        if (value instanceof Collection collection) {
+            if (CollectionUtils.isEmpty(collection)) {
                 return false;
             }
         } else {
